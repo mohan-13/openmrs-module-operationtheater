@@ -30,7 +30,6 @@
 		<javaxServletVersion>4.0.1</javaxServletVersion>
 		<openmrsAtomfeedVersion>2.7.0-SNAPSHOT</openmrsAtomfeedVersion>
 		<atomfeed.version>1.10.1</atomfeed.version>
-		<mockito.inline.version>3.12.4</mockito.inline.version>
 	</properties>
 	
 	<dependencies>
@@ -113,12 +112,6 @@
 			<type>jar</type>
 			<scope>provided</scope>
 		</dependency>
-		<dependency>
-			<groupId>org.mockito</groupId>
-			<artifactId>mockito-inline</artifactId>
-			<version>${mockito.inline.version}</version>
-			<scope>test</scope>
-		</dependency>
 	</dependencies>
 	
 	<build>
@@ -153,8 +146,7 @@
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-compiler-plugin</artifactId>
 					<configuration>
-						<target>17</target>
-						<source>17</source>
+						<release>8</release>
 					</configuration>
 				</plugin>
 				<plugin>

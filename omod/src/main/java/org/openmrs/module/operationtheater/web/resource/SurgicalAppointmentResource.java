@@ -32,6 +32,7 @@ import org.openmrs.module.webservices.rest.web.resource.impl.DelegatingResourceD
 import org.openmrs.module.webservices.rest.web.response.ResourceDoesNotSupportOperationException;
 import org.openmrs.module.webservices.rest.web.response.ResponseException;
 import org.openmrs.module.webservices.validation.ValidateUtil;
+import org.openmrs.util.PrivilegeConstants;
 
 import javax.xml.bind.SchemaOutputResolver;
 
@@ -214,7 +215,14 @@ public class SurgicalAppointmentResource extends DataDelegatingCrudResource<Surg
 	@PropertyGetter("patientObservations")
 	public static List<Obs> getPatientObservations(SurgicalAppointment surgicalAppointment) {
 		List<Obs> obsList = new ArrayList<Obs>();
-		String obsConceptMappings = Context.getAdministrationService().getGlobalProperty("obs.conceptMappingsForOT");
+		String obsConceptMappings;
+		Context.addProxyPrivilege(PrivilegeConstants.GET_GLOBAL_PROPERTIES);
+		try {
+			obsConceptMappings = Context.getAdministrationService().getGlobalProperty("obs.conceptMappingsForOT");
+		}
+		finally {
+			Context.removeProxyPrivilege(PrivilegeConstants.GET_GLOBAL_PROPERTIES);
+		}
 		if (StringUtils.isNotBlank(obsConceptMappings)) {
 			String[] conceptMappingList = obsConceptMappings.split(",");
 			for (String conceptMapping : conceptMappingList) {

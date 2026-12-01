@@ -18,6 +18,7 @@ import org.openmrs.api.context.Context;
 import org.openmrs.module.atomfeed.transaction.support.AtomFeedSpringTransactionManager;
 import org.openmrs.module.operationtheater.api.model.SurgicalAppointment;
 import org.openmrs.module.operationtheater.api.model.SurgicalBlock;
+import org.openmrs.util.PrivilegeConstants;
 import org.springframework.transaction.PlatformTransactionManager;
 
 import java.lang.reflect.Method;
@@ -140,6 +141,8 @@ public class SurgicalBlockAdviceTest {
 		verify(administrationService, times(1)).getGlobalProperty(EVENTS_FOR_SURGICAL_BLOCK_CHANGE);
 		verify(administrationService, times(1)).getGlobalProperty(URL_PATTERN, DEFAULT_SURGICAL_BLOCK_URL_PATTERN);
 		verify(eventService, times(1)).notify(any());
+		mockedContext.verify(() -> Context.addProxyPrivilege(PrivilegeConstants.GET_GLOBAL_PROPERTIES), times(2));
+		mockedContext.verify(() -> Context.removeProxyPrivilege(PrivilegeConstants.GET_GLOBAL_PROPERTIES), times(2));
 		
 		assertEquals(1, capturedEventConstructorArgs.size());
 		List<?> args = capturedEventConstructorArgs.get(0);

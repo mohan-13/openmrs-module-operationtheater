@@ -15,7 +15,7 @@ jobs:
   build:
     uses: openmrs/openmrs-contrib-gha-workflows/.github/workflows/build-backend-module.yml@main
     with:
-      # This module targets Java 17 (maven.compiler source/target 17).
+      # This module compiles to Java 8 bytecode (maven.compiler release 8).
       java_versions: '[17]'
     secrets:
       MAVEN_REPO_USERNAME: ${{ secrets.MAVEN_REPO_USERNAME }}
